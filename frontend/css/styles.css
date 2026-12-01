@@ -42,8 +42,8 @@
   --font-serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --sidebar-width: 292px;
-  --topbar-height: 54px;
+  --sidebar-width: 296px;
+  --topbar-height: 60px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -97,7 +97,7 @@ html, body {
   background: var(--bg-shell);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -252,7 +252,7 @@ input:focus-visible {
 }
 
 .account-name {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -260,7 +260,7 @@ input:focus-visible {
 }
 
 .account-role {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
@@ -383,8 +383,9 @@ input:focus-visible {
 }
 
 .btn-sm {
-  padding: 5px 10px;
-  font-size: 12.5px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13.5px;
 }
 
 .btn-full {
@@ -393,8 +394,8 @@ input:focus-visible {
 
 .icon-btn {
   position: relative;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -468,7 +469,7 @@ input:focus-visible {
   background: transparent;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   width: 100%;
 }
 
@@ -496,9 +497,9 @@ input:focus-visible {
   background: transparent;
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 550;
-  padding: 5px 4px;
+  font-size: 13px;
+  font-weight: 560;
+  padding: 6px 4px;
   border-radius: 4px;
   cursor: pointer;
   display: inline-flex;
@@ -564,7 +565,7 @@ input:focus-visible {
 }
 
 .doc-item-title {
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 580;
   white-space: nowrap;
   overflow: hidden;
@@ -572,7 +573,7 @@ input:focus-visible {
 }
 
 .doc-item-excerpt {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -675,9 +676,9 @@ input:focus-visible {
   background: transparent;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 4px 8px;
+  font-size: 17px;
+  font-weight: 620;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   min-width: 0;
   max-width: 440px;
@@ -756,7 +757,7 @@ input:focus-visible {
 
 /* Formatting Toolbar */
 .toolbar {
-  padding: 7px 16px;
+  padding: 8px 16px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
@@ -769,31 +770,37 @@ input:focus-visible {
 .toolbar-group {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
 }
 
 .tb-sep {
   width: 1px;
-  height: 18px;
+  height: 20px;
   background: var(--border-subtle);
   margin: 0 4px;
 }
 
 .tb-btn {
-  min-width: 28px;
-  height: 28px;
-  padding: 0 7px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
   border: 1px solid transparent;
-  border-radius: 5px;
+  border-radius: 6px;
   background: transparent;
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14.5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.tb-btn-text {
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 560;
 }
 
 .tb-btn:hover {
@@ -808,16 +815,22 @@ input:focus-visible {
 }
 
 .tb-select {
-  height: 28px;
-  padding: 0 8px;
+  height: 34px;
+  padding: 0 10px;
   border: 1px solid var(--border-subtle);
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13.5px;
+  font-weight: 500;
   cursor: pointer;
   outline: none;
+  transition: border-color 0.12s;
+}
+
+.tb-select:hover {
+  border-color: var(--border-strong);
 }
 
 /* Editor Viewport & Paper Sheet */
@@ -848,7 +861,7 @@ input:focus-visible {
 
 .document-sheet.serif-mode .editor-surface {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.78;
 }
 
@@ -856,7 +869,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-muted);
   margin-bottom: 24px;
   padding-bottom: 14px;
@@ -870,8 +883,8 @@ input:focus-visible {
 .editor-surface {
   outline: none;
   min-height: 460px;
-  font-size: 15.5px;
-  line-height: 1.72;
+  font-size: 16.5px;
+  line-height: 1.75;
   color: var(--text-primary);
   word-break: break-word;
 }
@@ -1059,7 +1072,7 @@ input:focus-visible {
 
 /* Statusbar */
 .statusbar {
-  height: 34px;
+  height: 38px;
   flex-shrink: 0;
   padding: 0 18px;
   border-top: 1px solid var(--border-subtle);
@@ -1067,7 +1080,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
@@ -1460,7 +1473,7 @@ input:focus-visible {
 /* Toasts */
 .toast-stack {
   position: fixed;
-  bottom: 18px;
+  bottom: 48px;
   right: 18px;
   display: flex;
   flex-direction: column;
@@ -1585,8 +1598,12 @@ input:focus-visible {
     display: none;
   }
 
-  .share-label {
+  .topbar-right .btn-label {
     display: none;
+  }
+
+  .topbar-right .btn-sm {
+    padding: 0 8px;
   }
 
   .toolbar {
@@ -1594,7 +1611,8 @@ input:focus-visible {
     gap: 4px;
   }
 
-  .tb-sep {
+  .tb-sep,
+  .tb-btn-text {
     display: none;
   }
 

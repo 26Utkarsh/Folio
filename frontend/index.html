@@ -123,29 +123,45 @@
         </div>
 
         <div class="topbar-right">
-          <div class="save-indicator" id="saveIndicator" aria-live="polite" title="Saved">
+          <div class="save-indicator" id="saveIndicator" aria-live="polite" title="Autosave status">
             <span class="status-dot"></span>
             <span class="status-text">Saved</span>
           </div>
 
+          <button class="btn btn-primary btn-sm" id="saveDocBtn" title="Save document & snapshot (Ctrl+S)" aria-label="Save document" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span class="btn-label" id="saveDocBtnLabel">Save</span>
+          </button>
+
           <button class="btn btn-secondary btn-sm" id="shareBtn" title="Share document" aria-label="Share document" disabled>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span class="share-label">Share</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="btn-label share-label">Share</span>
             <span class="pill-count hidden" id="shareCountBadge">0</span>
           </button>
 
+          <div class="dropdown-wrap">
+            <button class="btn btn-secondary btn-sm" id="exportMenuBtn" title="Save file locally (.md or PDF)" aria-label="Download or export file" aria-haspopup="true" aria-expanded="false" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="btn-label">Download</span>
+            </button>
+            <div class="dropdown-menu hidden" id="exportMenu" role="menu">
+              <button class="dropdown-item" id="exportMdBtn">Save as Markdown (.md)</button>
+              <button class="dropdown-item" id="exportPdfBtn">Save as PDF / Print</button>
+            </div>
+          </div>
+
           <button class="icon-btn" id="attachmentsBtn" title="Attachments" aria-label="Document attachments" disabled>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
             <span class="icon-badge hidden" id="attachmentCountBadge">0</span>
           </button>
 
           <button class="icon-btn" id="historyBtn" title="Version history" aria-label="Version history" disabled>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </button>
 
           <div class="dropdown-wrap">
             <button class="icon-btn" id="moreMenuBtn" title="Document options" aria-label="More options" aria-haspopup="true" aria-expanded="false" disabled>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
             </button>
             <div class="dropdown-menu hidden" id="moreMenu" role="menu">
               <button class="dropdown-item" id="menuSaveSnapshot">Save version snapshot</button>
@@ -172,18 +188,18 @@
       <!-- Sticky Rich-Text Formatting Toolbar -->
       <div class="toolbar" id="editorToolbar" role="toolbar" aria-label="Text formatting">
         <div class="toolbar-group">
-          <button class="tb-btn" data-cmd="undo" title="Undo (⌘Z)" aria-label="Undo">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          <button class="tb-btn" data-cmd="undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
           </button>
-          <button class="tb-btn" data-cmd="redo" title="Redo (⌘⇧Z)" aria-label="Redo">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          <button class="tb-btn" data-cmd="redo" title="Redo (Ctrl+Y)" aria-label="Redo">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
           </button>
         </div>
 
         <span class="tb-sep"></span>
 
         <div class="toolbar-group">
-          <select class="tb-select" id="blockStyleSelect" aria-label="Text style">
+          <select class="tb-select" id="blockStyleSelect" aria-label="Text style" title="Heading & paragraph style">
             <option value="P">Normal text</option>
             <option value="H1">Heading 1</option>
             <option value="H2">Heading 2</option>
@@ -196,9 +212,9 @@
         <span class="tb-sep"></span>
 
         <div class="toolbar-group">
-          <button class="tb-btn" data-cmd="bold" title="Bold (⌘B)" aria-label="Bold"><strong>B</strong></button>
-          <button class="tb-btn" data-cmd="italic" title="Italic (⌘I)" aria-label="Italic"><em>I</em></button>
-          <button class="tb-btn" data-cmd="underline" title="Underline (⌘U)" aria-label="Underline"><u>U</u></button>
+          <button class="tb-btn" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
+          <button class="tb-btn" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic"><em>I</em></button>
+          <button class="tb-btn" data-cmd="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
           <button class="tb-btn" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
         </div>
 
@@ -206,10 +222,16 @@
 
         <div class="toolbar-group">
           <button class="tb-btn" data-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
           </button>
           <button class="tb-btn" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+          </button>
+          <button class="tb-btn" data-cmd="outdent" title="Decrease indent" aria-label="Decrease indent">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="18" x2="11" y2="18"/><polyline points="7 8 3 12 7 16"/></svg>
+          </button>
+          <button class="tb-btn" data-cmd="indent" title="Increase indent" aria-label="Increase indent">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="18" x2="11" y2="18"/><polyline points="3 8 7 12 3 16"/></svg>
           </button>
         </div>
 
@@ -217,14 +239,27 @@
 
         <div class="toolbar-group">
           <button class="tb-btn" id="insertLinkBtn" title="Insert link" aria-label="Insert link">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <button class="tb-btn" data-block="BLOCKQUOTE" title="Quote block" aria-label="Quote block">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          </button>
+          <button class="tb-btn" data-block="PRE" title="Code block" aria-label="Code block">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           </button>
           <button class="tb-btn" data-cmd="insertHorizontalRule" title="Divider" aria-label="Insert divider">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"/></svg>
           </button>
           <button class="tb-btn" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
           </button>
+        </div>
+
+        <span class="tb-sep"></span>
+
+        <div class="toolbar-group">
+          <button class="tb-btn tb-btn-text" id="toolbarFontBtn" title="Switch Sans / Serif font" aria-label="Toggle font">Sans</button>
+          <button class="tb-btn tb-btn-text" id="toolbarWidthBtn" title="Switch Standard / Wide page width" aria-label="Toggle page width">Standard</button>
         </div>
       </div>
 

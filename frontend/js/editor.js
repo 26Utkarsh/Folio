@@ -132,6 +132,10 @@ export class RichEditorController {
     const currentBlock = rawBlock.replace(/[<>]/g, "").toUpperCase();
     const validOptions = ["P", "H1", "H2", "H3", "BLOCKQUOTE", "PRE"];
     this.blockSelect.value = validOptions.includes(currentBlock) ? currentBlock : "P";
+
+    this.toolbar.querySelectorAll("[data-block]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.block === currentBlock);
+    });
   }
 
   updateSelectionBubble() {
@@ -223,6 +227,15 @@ export class RichEditorController {
       const btn = e.target.closest("[data-cmd]");
       if (btn) {
         this.exec(btn.dataset.cmd);
+        return;
+      }
+      const blockBtn = e.target.closest("[data-block]");
+      if (blockBtn) {
+        const currentBlock = (document.queryCommandValue("formatBlock") || "p")
+          .replace(/[<>]/g, "")
+          .toUpperCase();
+        const target = blockBtn.dataset.block;
+        this.applyBlock(currentBlock === target ? "P" : target);
       }
     });
 

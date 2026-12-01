@@ -48,13 +48,21 @@ const els = {
   docTitleInput: document.getElementById("docTitleInput"),
   accessBadge: document.getElementById("accessBadge"),
   saveIndicator: document.getElementById("saveIndicator"),
+  saveDocBtn: document.getElementById("saveDocBtn"),
+  saveDocBtnLabel: document.getElementById("saveDocBtnLabel"),
   shareBtn: document.getElementById("shareBtn"),
   shareCountBadge: document.getElementById("shareCountBadge"),
+  exportMenuBtn: document.getElementById("exportMenuBtn"),
+  exportMenu: document.getElementById("exportMenu"),
+  exportMdBtn: document.getElementById("exportMdBtn"),
+  exportPdfBtn: document.getElementById("exportPdfBtn"),
   attachmentsBtn: document.getElementById("attachmentsBtn"),
   attachmentCountBadge: document.getElementById("attachmentCountBadge"),
   historyBtn: document.getElementById("historyBtn"),
   moreMenuBtn: document.getElementById("moreMenuBtn"),
   moreMenu: document.getElementById("moreMenu"),
+  toolbarFontBtn: document.getElementById("toolbarFontBtn"),
+  toolbarWidthBtn: document.getElementById("toolbarWidthBtn"),
 
   readonlyBanner: document.getElementById("readonlyBanner"),
   readonlyBannerText: document.getElementById("readonlyBannerText"),
@@ -204,6 +212,9 @@ function setSaveStatus(status, label) {
   els.saveIndicator.className = `save-indicator ${status}`;
   els.saveIndicator.title = label;
   els.saveIndicator.querySelector(".status-text").textContent = label;
+  if (els.saveDocBtnLabel) {
+    els.saveDocBtnLabel.textContent = status === "unsaved" ? "Save*" : status === "saving" ? "Saving" : "Save";
+  }
 }
 
 function applySavedPreferences() {
@@ -217,7 +228,7 @@ function applySavedPreferences() {
     el.textContent = `${modKey}K`;
   });
   document.querySelectorAll(".shortcut-note").forEach((el) => {
-    el.textContent = `Autosaves automatically · ${modKey}S to snapshot`;
+    el.textContent = `Autosaves automatically · ${modKey}S to save`;
   });
 
   els.documentSheet.classList.toggle("serif-mode", state.serifMode);
@@ -228,6 +239,14 @@ function applySavedPreferences() {
   els.menuToggleWidth.textContent = state.wideMode
     ? "Switch to Standard width"
     : "Switch to Wide layout";
+  if (els.toolbarFontBtn) {
+    els.toolbarFontBtn.textContent = state.serifMode ? "Serif" : "Sans";
+    els.toolbarFontBtn.classList.toggle("active", state.serifMode);
+  }
+  if (els.toolbarWidthBtn) {
+    els.toolbarWidthBtn.textContent = state.wideMode ? "Wide" : "Standard";
+    els.toolbarWidthBtn.classList.toggle("active", state.wideMode);
+  }
 }
 
 function updateDocumentMetrics() {
@@ -375,7 +394,10 @@ function renderEmptyWorkspace() {
   els.docTitleInput.value = "";
   els.docTitleInput.placeholder = "No document selected";
   els.docTitleInput.disabled = true;
+  els.saveDocBtn.disabled = true;
+  els.saveDocBtn.classList.add("hidden");
   els.shareBtn.disabled = true;
+  els.exportMenuBtn.disabled = true;
   els.attachmentsBtn.disabled = true;
   els.historyBtn.disabled = true;
   els.moreMenuBtn.disabled = true;
@@ -411,7 +433,10 @@ function renderActiveDocument(doc) {
   els.docTitleInput.value = doc.title;
   els.docTitleInput.disabled = !doc.can_edit;
 
+  els.saveDocBtn.disabled = !doc.can_edit;
+  els.saveDocBtn.classList.toggle("hidden", !doc.can_edit);
   els.shareBtn.disabled = false;
+  els.exportMenuBtn.disabled = false;
   els.attachmentsBtn.disabled = false;
   els.historyBtn.disabled = false;
   els.moreMenuBtn.disabled = false;
@@ -812,11 +837,39 @@ function setMoreMenuOpen(open) {
   els.moreMenuBtn.setAttribute("aria-expanded", String(open));
 }
 
+function setExportMenuOpen(open) {
+  els.exportMenu.classList.toggle("hidden", !open);
+  els.exportMenuBtn.setAttribute("aria-expanded", String(open));
+}
+
+function downloadMarkdown() {
+  if (!state.activeDoc) return;
+  const link = document.createElement("a");
+  link.href = api.exportMarkdownUrl(state.activeDoc.id);
+  link.download = "";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+function toggleSerifMode() {
+  state.serifMode = !state.serifMode;
+  localStorage.setItem("folio_serif", String(state.serifMode));
+  applySavedPreferences();
+}
+
+function toggleWidthMode() {
+  state.wideMode = !state.wideMode;
+  localStorage.setItem("folio_wide", String(state.wideMode));
+  applySavedPreferences();
+}
+
 // Account switcher
 els.accountSwitcherBtn.addEventListener("click", (e) => {
   e.stopPropagation();
   const willOpen = els.accountMenu.classList.contains("hidden");
   setMoreMenuOpen(false);
+  setExportMenuOpen(false);
   setAccountMenuOpen(willOpen);
 });
 
@@ -881,6 +934,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     setAccountMenuOpen(false);
     setMoreMenuOpen(false);
+    setExportMenuOpen(false);
     els.shareModal.classList.add("hidden");
     els.importModal.classList.add("hidden");
     els.linkModal.classList.add("hidden");
@@ -895,8 +949,11 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".account-switcher")) {
     setAccountMenuOpen(false);
   }
-  if (!e.target.closest(".dropdown-wrap")) {
+  if (!e.target.closest("#moreMenuBtn") && !e.target.closest("#moreMenu")) {
     setMoreMenuOpen(false);
+  }
+  if (!e.target.closest("#exportMenuBtn") && !e.target.closest("#exportMenu")) {
+    setExportMenuOpen(false);
   }
 });
 
@@ -919,15 +976,35 @@ els.docTitleInput.addEventListener("blur", () => {
   if (state.isDirty) saveCurrentDocument(false);
 });
 
-// Topbar actions
+// Topbar & toolbar quick actions
+els.saveDocBtn.addEventListener("click", () => saveCurrentDocument(true, "Manual save"));
 els.shareBtn.addEventListener("click", openShareModal);
 els.attachmentsBtn.addEventListener("click", openAttachmentsDrawer);
 els.historyBtn.addEventListener("click", openHistoryDrawer);
+
+els.exportMenuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const willOpen = els.exportMenu.classList.contains("hidden");
+  setAccountMenuOpen(false);
+  setMoreMenuOpen(false);
+  setExportMenuOpen(willOpen);
+});
+
+els.exportMdBtn.addEventListener("click", () => {
+  setExportMenuOpen(false);
+  downloadMarkdown();
+});
+
+els.exportPdfBtn.addEventListener("click", () => {
+  setExportMenuOpen(false);
+  window.print();
+});
 
 els.moreMenuBtn.addEventListener("click", (e) => {
   e.stopPropagation();
   const willOpen = els.moreMenu.classList.contains("hidden");
   setAccountMenuOpen(false);
+  setExportMenuOpen(false);
   setMoreMenuOpen(willOpen);
 });
 
@@ -943,27 +1020,20 @@ els.menuImportIntoDoc.addEventListener("click", () => {
 
 els.menuToggleFont.addEventListener("click", () => {
   setMoreMenuOpen(false);
-  state.serifMode = !state.serifMode;
-  localStorage.setItem("folio_serif", String(state.serifMode));
-  applySavedPreferences();
+  toggleSerifMode();
 });
 
 els.menuToggleWidth.addEventListener("click", () => {
   setMoreMenuOpen(false);
-  state.wideMode = !state.wideMode;
-  localStorage.setItem("folio_wide", String(state.wideMode));
-  applySavedPreferences();
+  toggleWidthMode();
 });
+
+els.toolbarFontBtn?.addEventListener("click", toggleSerifMode);
+els.toolbarWidthBtn?.addEventListener("click", toggleWidthMode);
 
 els.menuExportMd.addEventListener("click", () => {
   setMoreMenuOpen(false);
-  if (!state.activeDoc) return;
-  const link = document.createElement("a");
-  link.href = api.exportMarkdownUrl(state.activeDoc.id);
-  link.download = "";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  downloadMarkdown();
 });
 
 els.menuPrintPdf.addEventListener("click", () => {
