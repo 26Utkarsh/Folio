@@ -49,10 +49,10 @@
         <!-- Account Switcher -->
         <div class="account-switcher">
           <button class="account-btn" id="accountSwitcherBtn" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar" id="activeUserAvatar">ML</span>
+            <span class="avatar" id="activeUserAvatar">UT</span>
             <span class="account-meta">
-              <span class="account-name" id="activeUserName">Maya Lin</span>
-              <span class="account-role" id="activeUserRole">Product Lead</span>
+              <span class="account-name" id="activeUserName">Utkarsh</span>
+              <span class="account-role" id="activeUserRole">Workspace Owner</span>
             </span>
             <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 12 15 18 9"/>
@@ -286,11 +286,13 @@
         </div>
 
         <article class="document-sheet" id="documentSheet">
-          <div class="doc-meta-strip" id="docMetaStrip">
-            <span id="docOwnerMeta"></span>
-            <span class="meta-sep">·</span>
-            <span id="docUpdatedMeta"></span>
-          </div>
+          <div
+            class="doc-meta-strip"
+            id="docMetaStrip"
+            contenteditable="true"
+            spellcheck="false"
+            aria-label="Document metadata header"
+          ></div>
           <div
             class="editor-surface"
             id="editorSurface"

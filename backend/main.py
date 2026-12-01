@@ -62,8 +62,8 @@ app.add_middleware(
 
 
 def get_current_user(x_user_id: Optional[str] = Header(default=None)) -> dict[str, Any]:
-    """Resolve the active workspace user from X-User-Id (defaults to Maya Lin)."""
-    user_id = (x_user_id or "u_maya").strip()
+    """Resolve the active workspace user from X-User-Id (defaults to Utkarsh)."""
+    user_id = (x_user_id or "u_utkarsh").strip()
     with get_connection() as conn:
         row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
         if not row:
@@ -184,7 +184,9 @@ def health_check() -> dict[str, str]:
 @app.get("/api/users")
 def list_users() -> list[dict[str, Any]]:
     with get_connection() as conn:
-        rows = conn.execute("SELECT * FROM users ORDER BY name ASC").fetchall()
+        rows = conn.execute(
+            "SELECT * FROM users ORDER BY CASE WHEN id = 'u_utkarsh' THEN 0 ELSE 1 END, name ASC"
+        ).fetchall()
         return [dict(r) for r in rows]
 
 
@@ -693,7 +695,7 @@ def download_attachment(
     user_id: Optional[str] = Query(default=None),
     x_user_id: Optional[str] = Header(default=None),
 ) -> FileResponse:
-    active_uid = (x_user_id or user_id or "u_maya").strip()
+    active_uid = (x_user_id or user_id or "u_utkarsh").strip()
     with get_connection() as conn:
         user = conn.execute("SELECT id FROM users WHERE id = ?", (active_uid,)).fetchone()
         if not user:
@@ -753,7 +755,7 @@ def export_markdown(
     user_id: Optional[str] = Query(default=None),
     x_user_id: Optional[str] = Header(default=None),
 ) -> PlainTextResponse:
-    active_uid = (x_user_id or user_id or "u_maya").strip()
+    active_uid = (x_user_id or user_id or "u_utkarsh").strip()
     with get_connection() as conn:
         user = conn.execute("SELECT id FROM users WHERE id = ?", (active_uid,)).fetchone()
         if not user:

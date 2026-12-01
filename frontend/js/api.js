@@ -3,7 +3,7 @@
  * Sends X-User-Id header for simulated workspace identity.
  */
 
-let activeUserId = localStorage.getItem("folio_user_id") || "u_maya";
+let activeUserId = localStorage.getItem("folio_user_id") || "u_utkarsh";
 
 export function getActiveUserId() {
   return activeUserId;

@@ -46,7 +46,7 @@ pip install -r requirements.txt
 ```bash
 uvicorn backend.main:app --reload --port 8000
 ```
-Open **http://localhost:8000** in your browser. On first launch, Folio initializes `data/folio.db` with 4 seeded team accounts (`Maya Lin`, `Daniel Okafor`, `Priya Nair`, `Alex Rivera`) and a clean workspace so you can immediately create, import, and share documents.
+Open **http://localhost:8000** in your browser. On first launch, Folio initializes `data/folio.db` with your main workspace account (`Utkarsh`) plus team accounts (`Maya Lin`, `Daniel Okafor`, `Priya Nair`, `Alex Rivera`) and a clean workspace so you can immediately create, import, and share documents.
 
 ### 3. Run Automated Tests
 ```bash

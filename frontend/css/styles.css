@@ -866,14 +866,19 @@ input:focus-visible {
 }
 
 .doc-meta-strip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
+  display: block;
+  font-size: 13px;
   color: var(--text-muted);
   margin-bottom: 24px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
+  outline: none;
+  cursor: text;
+  word-break: break-word;
+}
+
+.doc-meta-strip:focus {
+  color: var(--text-secondary);
 }
 
 .meta-sep {

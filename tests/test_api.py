@@ -50,6 +50,10 @@ class FolioAPITestCase(unittest.TestCase):
         self.assertEqual(logo.status_code, 200)
         self.assertIn("<svg", logo.text)
 
+        users = self.client.get("/api/users").json()
+        self.assertEqual(users[0]["id"], "u_utkarsh")
+        self.assertEqual(users[0]["name"], "Utkarsh")
+
     def test_document_lifecycle_and_sanitization(self) -> None:
         res = self.client.post(
             "/api/documents",

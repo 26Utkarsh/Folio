@@ -110,6 +110,7 @@ CREATE INDEX IF NOT EXISTS idx_attachments_doc ON document_attachments(document_
 """
 
 SEED_USERS = [
+    ("u_utkarsh", "Utkarsh", "itsutkarsh2608@gmail.com", "Workspace Owner", "UT", "slate"),
     ("u_maya", "Maya Lin", "maya@folio.team", "Product Lead", "ML", "slate"),
     ("u_daniel", "Daniel Okafor", "daniel@folio.team", "Staff Engineer", "DO", "zinc"),
     ("u_priya", "Priya Nair", "priya@folio.team", "Design Systems", "PN", "stone"),
@@ -124,12 +125,10 @@ def init_db(seed: bool = True) -> None:
         if not seed:
             return
 
-        existing_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-        if existing_users == 0:
-            conn.executemany(
-                """
-                INSERT INTO users (id, name, email, role_title, avatar_initials, avatar_tone)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """,
-                SEED_USERS,
-            )
+        conn.executemany(
+            """
+            INSERT OR IGNORE INTO users (id, name, email, role_title, avatar_initials, avatar_tone)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            SEED_USERS,
+        )

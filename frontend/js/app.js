@@ -15,6 +15,7 @@ const state = {
   searchQuery: "",
   saveTimer: null,
   isDirty: false,
+  metaCustomized: false,
   serifMode: localStorage.getItem("folio_serif") === "true",
   wideMode: localStorage.getItem("folio_wide") === "true",
 };
@@ -69,8 +70,7 @@ const els = {
   editorViewport: document.getElementById("editorViewport"),
   emptyState: document.getElementById("emptyState"),
   documentSheet: document.getElementById("documentSheet"),
-  docOwnerMeta: document.getElementById("docOwnerMeta"),
-  docUpdatedMeta: document.getElementById("docUpdatedMeta"),
+  docMetaStrip: document.getElementById("docMetaStrip"),
   editorSurface: document.getElementById("editorSurface"),
   editorToolbar: document.getElementById("editorToolbar"),
   blockStyleSelect: document.getElementById("blockStyleSelect"),
@@ -478,9 +478,14 @@ function renderActiveDocument(doc) {
   els.menuSaveSnapshot.classList.toggle("hidden", !doc.can_edit);
   els.menuImportIntoDoc.classList.toggle("hidden", !doc.can_edit);
 
-  // Meta strip
-  els.docOwnerMeta.textContent = `Owner: ${doc.owner?.name || "Unknown"}`;
-  els.docUpdatedMeta.textContent = `Last edited ${formatRelativeTime(doc.updated_at)} by ${doc.last_edited_by?.name || "Unknown"}`;
+  // Meta strip (editable & Backspace-deletable)
+  state.metaCustomized = false;
+  const hideMeta = localStorage.getItem(`folio_hide_meta_${doc.id}`) === "true";
+  els.docMetaStrip.classList.toggle("hidden", hideMeta);
+  els.docMetaStrip.contentEditable = doc.can_edit ? "true" : "false";
+  if (!hideMeta) {
+    els.docMetaStrip.textContent = `Owner: ${doc.owner?.name || "Unknown"} · Last edited ${formatRelativeTime(doc.updated_at)} by ${doc.last_edited_by?.name || "Unknown"}`;
+  }
 
   editor.setHtml(doc.content_html);
   updateDocumentMetrics();
@@ -521,7 +526,9 @@ async function saveCurrentDocument(createSnapshot = false, snapshotNote = "") {
     if (!els.docTitleInput.value.trim() && document.activeElement !== els.docTitleInput) {
       els.docTitleInput.value = updated.title;
     }
-    els.docUpdatedMeta.textContent = `Last edited ${formatRelativeTime(updated.updated_at)} by ${updated.last_edited_by?.name || "Unknown"}`;
+    if (!state.metaCustomized && !els.docMetaStrip.classList.contains("hidden")) {
+      els.docMetaStrip.textContent = `Owner: ${updated.owner?.name || "Unknown"} · Last edited ${formatRelativeTime(updated.updated_at)} by ${updated.last_edited_by?.name || "Unknown"}`;
+    }
     setSaveStatus("saved", "Saved");
     await refreshDocuments(false);
     if (createSnapshot) {
@@ -974,6 +981,48 @@ els.docTitleInput.addEventListener("keydown", (e) => {
 });
 els.docTitleInput.addEventListener("blur", () => {
   if (state.isDirty) saveCurrentDocument(false);
+});
+
+// Editable & Backspace-deletable metadata header strip
+els.docMetaStrip.addEventListener("input", () => {
+  if (!state.activeDoc || !state.activeDoc.can_edit) return;
+  state.metaCustomized = true;
+  if (els.docMetaStrip.innerText.trim() === "") {
+    els.docMetaStrip.classList.add("hidden");
+    localStorage.setItem(`folio_hide_meta_${state.activeDoc.id}`, "true");
+    els.editorSurface.focus();
+  }
+});
+
+els.docMetaStrip.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    els.editorSurface.focus();
+  }
+});
+
+els.editorSurface.addEventListener("keydown", (e) => {
+  if (
+    e.key === "Backspace" &&
+    state.activeDoc?.can_edit &&
+    !els.docMetaStrip.classList.contains("hidden")
+  ) {
+    const sel = window.getSelection();
+    if (!sel || !sel.isCollapsed || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    const probe = document.createRange();
+    probe.selectNodeContents(els.editorSurface);
+    probe.setEnd(range.startContainer, range.startOffset);
+    if (probe.toString().length === 0) {
+      e.preventDefault();
+      els.docMetaStrip.focus();
+      const endRange = document.createRange();
+      endRange.selectNodeContents(els.docMetaStrip);
+      endRange.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(endRange);
+    }
+  }
 });
 
 // Topbar & toolbar quick actions
