@@ -3,15 +3,19 @@
 </p>
 
 <p align="center">
+  <a href="https://folio-docs-79w7.onrender.com"><img src="https://img.shields.io/badge/Live%20Demo-folio--docs--79w7.onrender.com-10B981?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/SQLite-WAL%20Mode-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/Frontend-Vanilla%20ES%20Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="Vanilla ES Modules" />
   <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Ready" />
-  <img src="https://img.shields.io/badge/Render-1--Click%20Blueprint-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Render Ready" />
 </p>
 
 <h1 align="center">Folio — Lightweight Collaborative Document Workspace</h1>
+
+<p align="center">
+  <strong>🌐 Live App:</strong> <a href="https://folio-docs-79w7.onrender.com">https://folio-docs-79w7.onrender.com</a>
+</p>
 
 <p align="center">
   A calm, Google Docs-inspired collaborative document editor built with <strong>FastAPI</strong>, <strong>SQLite</strong>, and a zero-build-step <strong>Vanilla ES Modules</strong> frontend. Designed for crisp readability, predictable persistence, clean file import/export workflows, and server-enforced sharing permissions.
