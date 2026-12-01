@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Folio — Collaborative Document Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Workspace Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M6.5 4.25C6.5 3.84 6.84 3.5 7.25 3.5H14.5L18.5 7.5V19.75C18.5 20.16 18.16 20.5 17.75 20.5H7.25C6.84 20.5 6.5 20.16 6.5 19.75V4.25Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                <path d="M14.25 3.5V7.75H18.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.75 10.75H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                <path d="M9.75 14.5H13.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                <path d="M9.75 10.75V17.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-name">Folio</span>
+          </div>
+          <div class="brand-actions">
+            <button class="icon-btn" id="themeToggleBtn" title="Toggle light/dark theme" aria-label="Toggle theme">
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+            <button class="icon-btn mobile-only" id="closeSidebarBtn" title="Close sidebar" aria-label="Close sidebar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Account Switcher -->
+        <div class="account-switcher">
+          <button class="account-btn" id="accountSwitcherBtn" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="activeUserAvatar">ML</span>
+            <span class="account-meta">
+              <span class="account-name" id="activeUserName">Maya Lin</span>
+              <span class="account-role" id="activeUserRole">Product Lead</span>
+            </span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="account-menu hidden" id="accountMenu" role="menu">
+            <div class="menu-section-label">Switch workspace account</div>
+            <div id="accountMenuList"></div>
+          </div>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="sidebar-cta-row">
+          <button class="btn btn-primary btn-full" id="newDocBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New Document</span>
+          </button>
+          <button class="btn btn-secondary" id="openImportModalBtn" title="Import .txt, .md, or .docx">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Import</span>
+          </button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search documents..." autocomplete="off" />
+          <kbd class="kbd-hint">⌘K</kbd>
+        </div>
+
+        <!-- Scope Tabs -->
+        <div class="scope-tabs" role="tablist" aria-label="Document filter">
+          <button class="scope-tab active" data-scope="all" role="tab" aria-selected="true">
+            All <span class="tab-count" id="countAll">0</span>
+          </button>
+          <button class="scope-tab" data-scope="owned" role="tab" aria-selected="false">
+            My Docs <span class="tab-count" id="countOwned">0</span>
+          </button>
+          <button class="scope-tab" data-scope="shared" role="tab" aria-selected="false">
+            Shared <span class="tab-count" id="countShared">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Document List -->
+      <div class="doc-list" id="docList" role="list"></div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="workspace">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="toggleSidebarBtn" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <div class="title-cluster" id="titleCluster">
+            <input
+              type="text"
+              id="docTitleInput"
+              class="doc-title-input"
+              placeholder="Untitled Document"
+              aria-label="Document title"
+              maxlength="200"
+            />
+            <span class="access-pill" id="accessBadge">Owner</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="save-indicator" id="saveIndicator" aria-live="polite" title="Saved">
+            <span class="status-dot"></span>
+            <span class="status-text">Saved</span>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" id="shareBtn" title="Share document" aria-label="Share document" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="share-label">Share</span>
+            <span class="pill-count hidden" id="shareCountBadge">0</span>
+          </button>
+
+          <button class="icon-btn" id="attachmentsBtn" title="Attachments" aria-label="Document attachments" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            <span class="icon-badge hidden" id="attachmentCountBadge">0</span>
+          </button>
+
+          <button class="icon-btn" id="historyBtn" title="Version history" aria-label="Version history" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </button>
+
+          <div class="dropdown-wrap">
+            <button class="icon-btn" id="moreMenuBtn" title="Document options" aria-label="More options" aria-haspopup="true" aria-expanded="false" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+            </button>
+            <div class="dropdown-menu hidden" id="moreMenu" role="menu">
+              <button class="dropdown-item" id="menuSaveSnapshot">Save version snapshot</button>
+              <button class="dropdown-item" id="menuImportIntoDoc">Import file into this document</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="menuToggleFont">Switch to Serif typography</button>
+              <button class="dropdown-item" id="menuToggleWidth">Switch to Wide layout</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="menuExportMd">Export as Markdown (.md)</button>
+              <button class="dropdown-item" id="menuPrintPdf">Print / Save as PDF</button>
+              <div class="dropdown-divider" id="deleteDivider"></div>
+              <button class="dropdown-item danger" id="menuDeleteDoc">Delete document</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Read-Only Banner (shown for viewers) -->
+      <div class="readonly-banner hidden" id="readonlyBanner">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="readonlyBannerText">View-only access. Ask the owner to grant Editor permission to make changes.</span>
+      </div>
+
+      <!-- Sticky Rich-Text Formatting Toolbar -->
+      <div class="toolbar" id="editorToolbar" role="toolbar" aria-label="Text formatting">
+        <div class="toolbar-group">
+          <button class="tb-btn" data-cmd="undo" title="Undo (⌘Z)" aria-label="Undo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button class="tb-btn" data-cmd="redo" title="Redo (⌘⇧Z)" aria-label="Redo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          </button>
+        </div>
+
+        <span class="tb-sep"></span>
+
+        <div class="toolbar-group">
+          <select class="tb-select" id="blockStyleSelect" aria-label="Text style">
+            <option value="P">Normal text</option>
+            <option value="H1">Heading 1</option>
+            <option value="H2">Heading 2</option>
+            <option value="H3">Heading 3</option>
+            <option value="BLOCKQUOTE">Quote</option>
+            <option value="PRE">Code block</option>
+          </select>
+        </div>
+
+        <span class="tb-sep"></span>
+
+        <div class="toolbar-group">
+          <button class="tb-btn" data-cmd="bold" title="Bold (⌘B)" aria-label="Bold"><strong>B</strong></button>
+          <button class="tb-btn" data-cmd="italic" title="Italic (⌘I)" aria-label="Italic"><em>I</em></button>
+          <button class="tb-btn" data-cmd="underline" title="Underline (⌘U)" aria-label="Underline"><u>U</u></button>
+          <button class="tb-btn" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+        </div>
+
+        <span class="tb-sep"></span>
+
+        <div class="toolbar-group">
+          <button class="tb-btn" data-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
+          </button>
+          <button class="tb-btn" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+          </button>
+        </div>
+
+        <span class="tb-sep"></span>
+
+        <div class="toolbar-group">
+          <button class="tb-btn" id="insertLinkBtn" title="Insert link" aria-label="Insert link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <button class="tb-btn" data-cmd="insertHorizontalRule" title="Divider" aria-label="Insert divider">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"/></svg>
+          </button>
+          <button class="tb-btn" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Canvas / Empty State -->
+      <div class="editor-viewport" id="editorViewport">
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-card">
+            <div class="empty-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M6.5 4.25C6.5 3.84 6.84 3.5 7.25 3.5H14.5L18.5 7.5V19.75C18.5 20.16 18.16 20.5 17.75 20.5H7.25C6.84 20.5 6.5 20.16 6.5 19.75V4.25Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+                <path d="M14.25 3.5V7.75H18.5" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.75 10.75H15" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+                <path d="M9.75 14.5H13.25" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+                <path d="M9.75 10.75V17.25" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2>Start writing or import a draft</h2>
+            <p>Create a fresh document or import an existing <code>.txt</code>, <code>.md</code>, or <code>.docx</code> file.</p>
+            <div class="empty-actions">
+              <button class="btn btn-primary" id="emptyNewDocBtn">New Document</button>
+              <button class="btn btn-secondary" id="emptyImportBtn">Import File</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="document-sheet" id="documentSheet">
+          <div class="doc-meta-strip" id="docMetaStrip">
+            <span id="docOwnerMeta"></span>
+            <span class="meta-sep">·</span>
+            <span id="docUpdatedMeta"></span>
+          </div>
+          <div
+            class="editor-surface"
+            id="editorSurface"
+            contenteditable="true"
+            spellcheck="true"
+            data-placeholder="Start writing here, or drop a .txt, .md, or .docx file..."
+            aria-label="Document editor"
+          ></div>
+        </article>
+
+        <!-- Floating Selection Bubble Menu -->
+        <div class="selection-bubble hidden" id="selectionBubble" role="toolbar" aria-label="Selection formatting">
+          <button class="bubble-btn" data-cmd="bold" title="Bold"><strong>B</strong></button>
+          <button class="bubble-btn" data-cmd="italic" title="Italic"><em>I</em></button>
+          <button class="bubble-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+          <span class="bubble-sep"></span>
+          <button class="bubble-btn" data-block="H2" title="Heading 2">H2</button>
+          <button class="bubble-btn" data-block="BLOCKQUOTE" title="Quote">“”</button>
+          <button class="bubble-btn" id="bubbleLinkBtn" title="Link">Link</button>
+        </div>
+
+        <!-- Drag & Drop Overlay -->
+        <div class="drop-overlay hidden" id="dropOverlay">
+          <div class="drop-overlay-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <strong>Drop to import file</strong>
+            <span>Supports .txt, .md, and .docx (up to 5 MB)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiet Status Footer -->
+      <footer class="statusbar" id="statusBar">
+        <div class="statusbar-left">
+          <span id="wordCountText">0 words</span>
+          <span class="meta-sep">·</span>
+          <span id="charCountText">0 characters</span>
+          <span class="meta-sep">·</span>
+          <span id="readTimeText">1 min read</span>
+        </div>
+        <div class="statusbar-right">
+          <span class="shortcut-note">Autosaves automatically · ⌘S to snapshot</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Slide-Over Drawer: Attachments -->
+  <aside class="drawer hidden" id="attachmentsDrawer" aria-label="Document attachments">
+    <div class="drawer-header">
+      <h3>Attachments</h3>
+      <button class="icon-btn" data-close-drawer="attachmentsDrawer" aria-label="Close attachments">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="upload-inline-box" id="attachmentUploadBox">
+        <input type="file" id="attachmentFileInput" class="hidden" accept=".txt,.md,.docx,.pdf,.png,.jpg,.jpeg,.csv,.json" />
+        <button class="btn btn-secondary btn-full" id="triggerAttachmentUploadBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Attach file to document</span>
+        </button>
+        <p class="helper-caption">Allowed: .txt, .md, .docx, .pdf, .png, .jpg, .csv, .json (max 5 MB)</p>
+      </div>
+      <div class="drawer-list" id="attachmentsList"></div>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Drawer: Version History -->
+  <aside class="drawer hidden" id="historyDrawer" aria-label="Version history">
+    <div class="drawer-header">
+      <h3>Version History</h3>
+      <button class="icon-btn" data-close-drawer="historyDrawer" aria-label="Close history">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="snapshot-form" id="snapshotForm">
+        <input type="text" id="snapshotNoteInput" class="input" placeholder="Optional snapshot label (e.g. Ready for review)" maxlength="120" />
+        <button class="btn btn-primary btn-sm" id="createSnapshotBtn">Save Snapshot</button>
+      </div>
+      <div class="drawer-list" id="versionsList"></div>
+    </div>
+  </aside>
+
+  <!-- Modal: Share Document -->
+  <div class="modal-backdrop hidden" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="shareModalTitle">Share Document</h3>
+          <p class="modal-subtitle" id="shareDocName"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="shareModal" aria-label="Close share dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="share-form" id="shareForm">
+          <div class="share-input-row">
+            <select id="shareUserSelect" class="input" aria-label="Select team member">
+              <option value="">Select a teammate...</option>
+            </select>
+            <select id="sharePermissionSelect" class="input share-role-select" aria-label="Permission level">
+              <option value="editor">Editor</option>
+              <option value="viewer">Viewer</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Share</button>
+          </div>
+          <p class="helper-caption">Editors can edit content, rename, and attach files. Viewers have read-only access.</p>
+        </form>
+
+        <div class="people-list-section">
+          <div class="section-label">People with access</div>
+          <div id="sharePeopleList" class="people-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import File -->
+  <div class="modal-backdrop hidden" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="importModalTitle">Import File</h3>
+          <p class="modal-subtitle">Convert a local file into rich editable content.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="importModal" aria-label="Close import dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="import-mode-row" id="importModeRow">
+          <label class="radio-card">
+            <input type="radio" name="importMode" value="new" checked />
+            <span>
+              <strong>New document</strong>
+              <small>Create a separate editable document</small>
+            </span>
+          </label>
+          <label class="radio-card" id="importAppendOption">
+            <input type="radio" name="importMode" value="append" />
+            <span>
+              <strong>Insert into current</strong>
+              <small>Append formatted content below</small>
+            </span>
+          </label>
+        </div>
+
+        <label class="dropzone" id="importDropzone" for="importFileInput">
+          <input type="file" id="importFileInput" accept=".txt,.md,.docx" class="hidden" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <strong>Click to browse or drag a file here</strong>
+          <span>Supported formats: <code>.txt</code>, <code>.md</code>, <code>.docx</code> · Max size 5 MB</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Insert Link -->
+  <div class="modal-backdrop hidden" id="linkModal" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="linkModalTitle">Insert Link</h3>
+          <p class="modal-subtitle">Add a web or email link to your document.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="linkModal" aria-label="Close link dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="linkForm" class="modal-form">
+          <label class="field-label" for="linkUrlInput">URL</label>
+          <input type="url" id="linkUrlInput" class="input" placeholder="https://example.com" required autocomplete="off" />
+          <div id="linkTextField" class="hidden">
+            <label class="field-label" for="linkTextInput">Link text (optional)</label>
+            <input type="text" id="linkTextInput" class="input" placeholder="Display text" autocomplete="off" />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="linkModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Apply Link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Delete -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="confirmModalTitle">Delete Document</h3>
+          <p class="modal-subtitle" id="confirmModalMessage"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="confirmModal" aria-label="Close confirmation dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmProceedBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

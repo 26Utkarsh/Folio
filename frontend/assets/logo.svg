@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#111827"/>
+  <!-- Minimal folded editorial sheet forming a subtle F-spine -->
+  <path d="M10 8.25C10 7.56 10.56 7 11.25 7H18.5L22.5 11V23.75C22.5 24.44 21.94 25 21.25 25H11.25C10.56 25 10 24.44 10 23.75V8.25Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M18.25 7V11.25H22.5" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.25 14.25H19" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M13.25 18.25H17" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M13.25 14.25V21.25" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"/>
+</svg>
