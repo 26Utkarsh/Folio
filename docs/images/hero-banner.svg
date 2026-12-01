@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="120" y1="40" x2="1080" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 70) rotate(25) scale(340 180)">
+      <stop stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 250) rotate(-15) scale(360 180)">
+      <stop stop-color="#10B981" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow2)"/>
+
+  <!-- Subtle grid accent -->
+  <path d="M0 250 Q 300 200 600 245 T 1200 220" stroke="url(#accentGrad)" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+  <path d="M0 272 Q 350 230 700 268 T 1200 246" stroke="url(#accentGrad)" stroke-width="1.2" stroke-opacity="0.25" fill="none"/>
+
+  <!-- Folio Logo Badge -->
+  <rect x="88" y="84" width="76" height="76" rx="18" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <rect x="98" y="94" width="56" height="56" rx="13" fill="#FFFFFF"/>
+  <path d="M115 107.5C115 106.4 115.9 105.5 117 105.5H129L136 112.5V134.5C136 135.6 135.1 136.5 134 136.5H117C115.9 136.5 115 135.6 115 134.5V107.5Z" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M128.5 105.5V113H136" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120.5 118.5H130" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M120.5 125H126.5" stroke="#06B6D4" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M120.5 118.5V130.5" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Title & Tagline -->
+  <text x="190" y="118" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="46" font-weight="700" letter-spacing="-1">Folio</text>
+  <text x="190" y="156" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="400">Lightweight Collaborative Document Workspace — FastAPI · SQLite · Zero-Build ES Modules</text>
+
+  <!-- Feature Pills -->
+  <rect x="190" y="188" width="146" height="34" rx="17" fill="#3B82F6" fill-opacity="0.22" stroke="#60A5FA" stroke-opacity="0.5"/>
+  <text x="263" y="210" text-anchor="middle" fill="#DBEAFE" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Rich Text Studio</text>
+
+  <rect x="348" y="188" width="166" height="34" rx="17" fill="#06B6D4" fill-opacity="0.2" stroke="#22D3EE" stroke-opacity="0.5"/>
+  <text x="431" y="210" text-anchor="middle" fill="#CFFAFE" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">.txt / .md / .docx</text>
+
+  <rect x="526" y="188" width="154" height="34" rx="17" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-opacity="0.5"/>
+  <text x="603" y="210" text-anchor="middle" fill="#D1FAE5" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Role-Based RBAC</text>
+
+  <rect x="692" y="188" width="156" height="34" rx="17" fill="#F59E0B" fill-opacity="0.2" stroke="#FBBF24" stroke-opacity="0.5"/>
+  <text x="770" y="210" text-anchor="middle" fill="#FEF3C7" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Version History</text>
+
+  <rect x="860" y="188" width="154" height="34" rx="17" fill="#EC4899" fill-opacity="0.2" stroke="#F472B6" stroke-opacity="0.5"/>
+  <text x="937" y="210" text-anchor="middle" fill="#FCE7F3" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">MD &amp; PDF Export</text>
+</svg>

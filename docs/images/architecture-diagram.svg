@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" fill="none">
+  <rect width="1100" height="340" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+
+  <!-- Column 1: Frontend -->
+  <rect x="34" y="34" width="296" height="272" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="34" y="34" width="296" height="44" rx="14" fill="#EFF6FF"/>
+  <text x="182" y="62" text-anchor="middle" fill="#1E40AF" font-family="Inter, sans-serif" font-size="15" font-weight="700">Frontend (Zero-Build SPA)</text>
+  <text x="58" y="110" fill="#0F172A" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">• Vanilla ES Modules (app.js, editor.js)</text>
+  <text x="58" y="140" fill="#475569" font-family="Inter, sans-serif" font-size="13">• Rich-text toolbar &amp; selection bubble</text>
+  <text x="58" y="170" fill="#475569" font-family="Inter, sans-serif" font-size="13">• Visible Save &amp; Download controls</text>
+  <text x="58" y="200" fill="#475569" font-family="Inter, sans-serif" font-size="13">• Drag-and-drop import &amp; drawers</text>
+  <text x="58" y="230" fill="#475569" font-family="Inter, sans-serif" font-size="13">• Responsive (Desktop / macOS / Mobile)</text>
+  <rect x="58" y="254" width="248" height="32" rx="8" fill="#DBEAFE"/>
+  <text x="182" y="275" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="12" font-weight="600">REST + X-User-Id Header</text>
+
+  <!-- Arrow 1 -->
+  <path d="M338 170 H394" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="394,164 406,170 394,176" fill="#3B82F6"/>
+
+  <!-- Column 2: FastAPI Backend -->
+  <rect x="410" y="34" width="306" height="272" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="410" y="34" width="306" height="44" rx="14" fill="#ECFDF5"/>
+  <text x="563" y="62" text-anchor="middle" fill="#065F46" font-family="Inter, sans-serif" font-size="15" font-weight="700">FastAPI Backend &amp; Guardrails</text>
+  <text x="434" y="110" fill="#0F172A" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">• Role Checks (Owner / Editor / Viewer)</text>
+  <text x="434" y="140" fill="#475569" font-family="Inter, sans-serif" font-size="13">• Server HTML Sanitizer (BeautifulSoup4)</text>
+  <text x="434" y="170" fill="#475569" font-family="Inter, sans-serif" font-size="13">• File Parsers (.txt, .md, .docx &lt;= 5MB)</text>
+  <text x="434" y="200" fill="#475569" font-family="Inter, sans-serif" font-size="13">• HTML → Markdown Exporter</text>
+  <text x="434" y="230" fill="#475569" font-family="Inter, sans-serif" font-size="13">• Strict 403 / 400 API Enforcement</text>
+  <rect x="434" y="254" width="80" height="28" rx="14" fill="#E2E8F0"/>
+  <text x="474" y="273" text-anchor="middle" fill="#1E293B" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Owner</text>
+  <rect x="524" y="254" width="80" height="28" rx="14" fill="#DBEAFE"/>
+  <text x="564" y="273" text-anchor="middle" fill="#1E40AF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Editor</text>
+  <rect x="614" y="254" width="80" height="28" rx="14" fill="#F1F5F9"/>
+  <text x="654" y="273" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Viewer</text>
+
+  <!-- Arrow 2 -->
+  <path d="M724 170 H780" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="780,164 792,170 780,176" fill="#10B981"/>
+
+  <!-- Column 3: Persistence -->
+  <rect x="796" y="34" width="270" height="272" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="796" y="34" width="270" height="44" rx="14" fill="#FFFBEB"/>
+  <text x="931" y="62" text-anchor="middle" fill="#92400E" font-family="Inter, sans-serif" font-size="15" font-weight="700">Persistence Layer</text>
+  <text x="820" y="110" fill="#0F172A" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">• SQLite (WAL + Foreign Keys)</text>
+  <text x="820" y="140" fill="#475569" font-family="Inter, sans-serif" font-size="13">• users &amp; documents</text>
+  <text x="820" y="170" fill="#475569" font-family="Inter, sans-serif" font-size="13">• document_shares (RBAC)</text>
+  <text x="820" y="200" fill="#475569" font-family="Inter, sans-serif" font-size="13">• document_versions (snapshots)</text>
+  <text x="820" y="230" fill="#475569" font-family="Inter, sans-serif" font-size="13">• document_attachments + disk</text>
+  <rect x="820" y="254" width="222" height="32" rx="8" fill="#FEF3C7"/>
+  <text x="931" y="275" text-anchor="middle" fill="#92400E" font-family="monospace" font-size="12" font-weight="600">data/folio.db &amp; uploads/</text>
+</svg>
